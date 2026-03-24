@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Menu — Brew{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="section-eyebrow">What We Serve</p>
+  <h1>Our Menu</h1>
+  <p>Crafted with love, served with care.</p>
+</section>
+
+<section class="menu-section">
+  <!-- Filters -->
+  <div class="menu-filters">
+    <form method="GET" class="search-form" id="menuForm">
+      <input type="text" name="search" placeholder="Search drinks, food..." value="{{ search }}" class="search-input" id="searchInput" />
+      <input type="hidden" name="category" value="{{ active_cat }}" id="catInput" />
+    </form>
+
+    <div class="category-tabs">
+      {% for cat in categories %}
+      <button
+        class="cat-tab {% if cat == active_cat %}active{% endif %}"
+        onclick="setCategory('{{ cat }}')"
+      >{{ cat }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Items Grid -->
+  {% if items %}
+  <div class="menu-grid full">
+    {% for item in items %}
+    <div class="menu-card" data-id="{{ item._id }}">
+      <div class="menu-card-emoji">{{ item.emoji }}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-top">
+          <h3>{{ item.name }}</h3>
+          {% if item.popular %}<span class="popular-badge">⭐</span>{% endif %}
+        </div>
+        <p class="menu-cat-tag">{{ item.category }}</p>
+        <p class="menu-card-desc">{{ item.description }}</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">₹{{ item.price }}</span>
+          <button class="btn-add-cart" onclick="addToCart('{{ item._id }}', this)">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span>☕</span>
+    <h3>No items found</h3>
+    <p>Try a different search or category.</p>
+    <a href="{{ url_for('menu') }}" class="btn-primary">Clear Filters</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function setCategory(cat) {
+  document.getElementById('catInput').value = cat;
+  document.getElementById('menuForm').submit();
+}
+document.getElementById('searchInput').addEventListener('input', function() {
+  clearTimeout(this._t);
+  this._t = setTimeout(() => document.getElementById('menuForm').submit(), 500);
+});
+</script>
+{% endblock %}

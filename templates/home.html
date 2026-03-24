@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Brew — Premium Coffee{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2024 · New Delhi</p>
+    <h1 class="hero-title">
+      Life's too short<br>for <em>bad coffee.</em>
+    </h1>
+    <p class="hero-sub">Handcrafted drinks, fresh pastries, and a warm corner to call yours.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('menu') }}" class="btn-primary">Explore Menu</a>
+      <a href="#popular" class="btn-outline">See What's Popular</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card hero-card-1">
+      <span class="hc-emoji">☕</span>
+      <div>
+        <strong>Cappuccino</strong>
+        <span>₹220</span>
+      </div>
+    </div>
+    <div class="hero-card hero-card-2">
+      <span class="hc-emoji">🧊</span>
+      <div>
+        <strong>Cold Brew</strong>
+        <span>₹280</span>
+      </div>
+    </div>
+    <div class="hero-card hero-card-3">
+      <span class="hc-emoji">🥐</span>
+      <div>
+        <strong>Croissant</strong>
+        <span>₹120</span>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-number">19+</span>
+      <span class="badge-label">menu items</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section class="features-strip">
+  <div class="feature">
+    <span class="feat-icon">🌱</span>
+    <span>Ethically Sourced</span>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">☕</span>
+    <span>Freshly Brewed</span>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">📶</span>
+    <span>Free WiFi</span>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">💳</span>
+    <span>UPI & Cards</span>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">🕐</span>
+    <span>Open Daily 7AM–10PM</span>
+  </div>
+</section>
+
+<!-- POPULAR SECTION -->
+<section class="popular-section" id="popular">
+  <div class="section-header">
+    <p class="section-eyebrow">Customer Favourites</p>
+    <h2>Most Popular Picks</h2>
+  </div>
+  <div class="menu-grid">
+    {% for item in popular %}
+    <div class="menu-card" data-id="{{ item._id }}">
+      <div class="menu-card-emoji">{{ item.emoji }}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-top">
+          <h3>{{ item.name }}</h3>
+          <span class="popular-badge">⭐ Popular</span>
+        </div>
+        <p class="menu-card-desc">{{ item.description }}</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">₹{{ item.price }}</span>
+          <button class="btn-add-cart" onclick="addToCart('{{ item._id }}', this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="section-cta">
+    <a href="{{ url_for('menu') }}" class="btn-primary">View Full Menu →</a>
+  </div>
+</section>
+
+<!-- WHY BREW -->
+<section class="why-brew">
+  <div class="why-text">
+    <p class="section-eyebrow">Why Brew?</p>
+    <h2>We take coffee seriously.</h2>
+    <p>Every cup at Brew starts with carefully selected single-origin beans, roasted in small batches for maximum freshness. Our baristas are trained for months before they pull their first shot.</p>
+    <p>We believe coffee is a ritual — not just a beverage. Come in and experience it.</p>
+    <a href="{{ url_for('about') }}" class="btn-outline">Our Story →</a>
+  </div>
+  <div class="why-cards">
+    <div class="why-card">
+      <span>🫘</span>
+      <h4>Single Origin Beans</h4>
+      <p>Sourced directly from farms in Coorg, Wayanad and beyond.</p>
+    </div>
+    <div class="why-card">
+      <span>🔥</span>
+      <h4>Small Batch Roasted</h4>
+      <p>Roasted fresh every week so you never get a stale cup.</p>
+    </div>
+    <div class="why-card">
+      <span>👩‍🍳</span>
+      <h4>Trained Baristas</h4>
+      <p>Our team loves what they do — and it shows in every pour.</p>
+    </div>
+    <div class="why-card">
+      <span>🌿</span>
+      <h4>Sustainable Always</h4>
+      <p>Compostable cups, locally sourced milk, zero food waste policy.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

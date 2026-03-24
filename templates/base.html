@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Brew — Premium Coffee{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="{{ url_for('home') }}" class="nav-logo">
+    <span class="logo-icon">☕</span>
+    <span class="logo-text">brew</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a></li>
+    <li><a href="{{ url_for('menu') }}" class="{% if request.endpoint == 'menu' %}active{% endif %}">Menu</a></li>
+    <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="{{ url_for('cart') }}" class="cart-btn">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-badge" id="cart-badge">{{ cart_count() }}</span>
+    </a>
+    {% if current_user() %}
+      <a href="{{ url_for('profile') }}" class="btn-nav-user">{{ current_user().name.split()[0] }}</a>
+      <a href="{{ url_for('logout') }}" class="btn-nav-ghost">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="btn-nav-ghost">Login</a>
+      <a href="{{ url_for('signup') }}" class="btn-nav-filled">Sign Up</a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- PAGE CONTENT -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">☕</span>
+      <span class="logo-text">brew</span>
+      <p>Life's too short for bad coffee.</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ url_for('menu') }}">Menu</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('cart') }}">Cart</a>
+    </div>
+    <div class="footer-info">
+      <p>📍 12 Brew Lane, New Delhi</p>
+      <p>🕐 Mon–Sun: 7 AM – 10 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Brew Café. All rights reserved.</div>
+</footer>
+
+<!-- CHATBOT WIDGET -->
+<div class="chat-bubble" id="chatBubble" onclick="toggleChat()">☕</div>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <span class="chat-avatar">☕</span>
+      <div>
+        <strong>BrewBot</strong>
+        <small>Your coffee companion</small>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">
+      <span class="msg-bubble">Hey! I'm BrewBot ☕ Ask me anything about our menu, drinks, or get a recommendation!</span>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendMessage()" />
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

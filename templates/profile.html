@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Profile — Brew{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <h1>Hello, {{ user.name.split()[0] }} 👋</h1>
+  <p>Welcome to your Brew profile</p>
+</section>
+
+<section class="profile-section">
+  <div class="profile-layout">
+
+    <!-- Sidebar -->
+    <div class="profile-sidebar">
+      <div class="profile-avatar">{{ user.name[0].upper() }}</div>
+      <h3>{{ user.name }}</h3>
+      <p>{{ user.email }}</p>
+      <p class="profile-joined">Member since {{ user.joined.strftime('%b %Y') }}</p>
+      <a href="{{ url_for('logout') }}" class="btn-outline logout-btn">Logout</a>
+    </div>
+
+    <!-- Orders -->
+    <div class="profile-orders">
+      <h2>Order History</h2>
+      {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+          <div class="order-header">
+            <div>
+              <span class="order-id">#{{ order._id[-6:].upper() }}</span>
+              <span class="order-status {{ order.status.lower() }}">{{ order.status }}</span>
+            </div>
+            <span class="order-date">{{ order.placed_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+          </div>
+          <div class="order-items-list">
+            {% for item in order['items'] %}
+              <span class="order-item-chip">{{ item.emoji }} {{ item.name }} ×{{ item.qty }}</span>
+            {% endfor %}
+          </div>
+          <div class="order-total-row">
+            <span>Total</span>
+            <strong>₹{{ order.total }}</strong>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state small">
+          <span>📋</span>
+          <h3>No orders yet</h3>
+          <p>Your order history will appear here.</p>
+          <a href="{{ url_for('menu') }}" class="btn-primary">Order Now</a>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}
